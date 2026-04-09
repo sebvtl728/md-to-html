@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MD → HTML Converter</title>
+
+  <!-- Google Fonts (thème GitHub) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- CodeMirror 5.65.16 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css" />
+
+  <!-- highlight.js 11.9.0 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" id="hljs-theme" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">MD</div>
+      <span class="logo-text">MD<span class="logo-arrow">→</span>HTML</span>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Basculer light/dark">
+      <div class="toggle-pill"></div>
+      <span class="toggle-label">Light/Dark</span>
+    </button>
+  </header>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <button class="btn btn-primary" id="btnConvert" aria-label="Convertir">Convertir</button>
+    <button class="btn btn-secondary" id="btnCopy" aria-label="Copier le HTML">Copier HTML</button>
+    <button class="btn btn-secondary" id="btnExport" aria-label="Exporter en .html">Exporter .html</button>
+    <button class="btn btn-ghost" id="btnImport" aria-label="Importer un fichier .md">Importer .md</button>
+    <input type="file" id="fileInput" accept=".md" style="display:none" aria-hidden="true" />
+    <div class="theme-select-wrap">
+      <label for="renderTheme" class="theme-select-label">THÈME RENDU</label>
+      <select id="renderTheme" class="render-theme-select" aria-label="Thème de rendu HTML">
+        <option value="github">GitHub</option>
+        <option value="notion">Notion</option>
+        <option value="minimal">Minimal</option>
+        <option value="dark">Sombre</option>
+      </select>
+    </div>
+    <button class="btn btn-ghost btn-clear" id="btnClear" aria-label="Effacer l'éditeur">×</button>
+  </div>
+
+  <!-- MAIN SPLIT -->
+  <div class="main">
+
+    <!-- LEFT PANE: Editor -->
+    <div class="pane pane-editor">
+      <div class="pane-header">
+        <span class="pane-title"><span class="dot dot-md"></span>Éditeur Markdown</span>
+        <span class="pane-info" id="editorInfo">0 mots · 0 lignes</span>
+      </div>
+      <div class="editor-wrap" id="editorWrap">
+        <textarea id="editor"></textarea>
+      </div>
+    </div>
+
+    <!-- RIGHT PANE: Preview -->
+    <div class="pane pane-preview">
+      <div class="pane-header">
+        <span class="pane-title"><span class="dot dot-html"></span>Aperçu HTML</span>
+        <span class="pane-info">Rendu en temps réel</span>
+      </div>
+      <div class="preview-wrap" id="previewWrap">
+        <div class="preview" id="preview"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span class="status-state" id="statusState"><span class="status-dot"></span> Prêt</span>
+    <span class="status-info">UTF-8</span>
+    <span class="status-info">Markdown · marked.js 9.1.6</span>
+    <span class="status-right" id="statusTheme">Thème: GitHub · Light Mode</span>
+  </div>
+
+  <!-- CDN Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/markdown/markdown.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/mode/overlay.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@9.1.6/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.5/purify.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

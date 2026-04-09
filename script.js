@@ -1,0 +1,1 @@
+// script.js — à compléter dans les tâches suivantes
