@@ -58,15 +58,17 @@ function convertNow() {
   clearTimeout(debounceTimer);
   if (!checkDeps()) return;
   setStatus('Conversion...');
-  const raw    = editor.getValue();
-  const html   = marked.parse(raw);
-  const clean  = DOMPurify.sanitize(html);
-  preview.innerHTML = clean;
-  // Post-render: highlight.js sur les blocs de code
-  preview.querySelectorAll('pre code').forEach(block => {
-    hljs.highlightElement(block);
+  requestAnimationFrame(() => {
+    const raw    = editor.getValue();
+    const html   = marked.parse(raw);
+    const clean  = DOMPurify.sanitize(html);
+    preview.innerHTML = clean;
+    // Post-render: highlight.js sur les blocs de code
+    preview.querySelectorAll('pre code').forEach(block => {
+      hljs.highlightElement(block);
+    });
+    setStatus('Prêt');
   });
-  setStatus('Prêt');
 }
 
 // ── Debounce 300ms sur l'input ────────────────
