@@ -113,3 +113,56 @@ function showToast(msg) {
 const renderSelect = document.getElementById('renderTheme');
 const previewWrap  = document.getElementById('previewWrap');
 const statusTheme  = document.getElementById('statusTheme');
+
+// ── Toggle Light/Dark ─────────────────────────
+const themeToggle = document.getElementById('themeToggle');
+
+function updateStatusTheme() {
+  const theme  = document.documentElement.dataset.theme === 'dark' ? 'Dark Mode' : 'Light Mode';
+  const render = renderSelect.options[renderSelect.selectedIndex].text;
+  statusTheme.textContent = `Thème: ${render} · ${theme}`;
+}
+
+function handleDarkModeForSombreTheme(isDark) {
+  const sombreOption = renderSelect.querySelector('option[value="dark"]');
+  if (isDark) {
+    sombreOption.disabled = true;
+    sombreOption.text = 'Sombre (indisponible en dark mode)';
+    if (renderSelect.value === 'dark') {
+      renderSelect.value = 'minimal';
+      applyRenderTheme('minimal');
+    }
+  } else {
+    sombreOption.disabled = false;
+    sombreOption.text = 'Sombre';
+  }
+}
+
+themeToggle.addEventListener('click', () => {
+  const html   = document.documentElement;
+  const isDark = html.dataset.theme !== 'dark';
+  html.dataset.theme = isDark ? 'dark' : 'light';
+  editor.setOption('theme', isDark ? 'dracula' : 'default');
+  handleDarkModeForSombreTheme(isDark);
+  updateStatusTheme();
+});
+
+// ── Thème de rendu ────────────────────────────
+function applyRenderTheme(theme) {
+  previewWrap.dataset.renderTheme = theme;
+  updateStatusTheme();
+}
+
+renderSelect.addEventListener('change', () => {
+  applyRenderTheme(renderSelect.value);
+});
+
+// ── Bouton Convertir ──────────────────────────
+document.getElementById('btnConvert').addEventListener('click', () => {
+  convertNow();
+});
+
+// ── Init thèmes ───────────────────────────────
+handleDarkModeForSombreTheme(false);
+applyRenderTheme('github');
+updateStatusTheme();
