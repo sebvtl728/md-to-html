@@ -166,6 +166,12 @@ body {
   color: rgba(255,255,255,.7);
 }
 
+.status-brand {
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: rgba(255,255,255,.55);
+}
+
 .status-dot {
   display: inline-block;
   width: 6px; height: 6px;
