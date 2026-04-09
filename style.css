@@ -312,3 +312,96 @@ body {
   color: var(--text-muted);
   font-weight: 500;
 }
+
+/* ══════════════════════════════════════════════
+   THÈMES DE RENDU HTML
+   appliqués via data-render-theme sur #previewWrap
+══════════════════════════════════════════════ */
+
+/* ── Thème GitHub (défaut) ───────────────────── */
+[data-render-theme="github"] .preview,
+.preview {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #24292f;
+}
+[data-theme="dark"] .preview { color: var(--text); }
+
+/* ── Thème Notion ────────────────────────────── */
+[data-render-theme="notion"] .preview {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #37352f;
+  letter-spacing: .01em;
+}
+[data-theme="dark"] [data-render-theme="notion"] .preview { color: var(--text); }
+
+/* ── Thème Minimal ───────────────────────────── */
+[data-render-theme="minimal"] .preview {
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* ── Thème Sombre ────────────────────────────── */
+[data-render-theme="dark"] .preview-wrap {
+  background: #1e293b;
+}
+[data-render-theme="dark"] .preview {
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #f1f5f9;
+}
+
+/* ── Éléments HTML communs ───────────────────── */
+.preview h1 {
+  font-size: 2em;
+  font-weight: 800;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: .4em;
+  margin: 0 0 .8em;
+}
+.preview h2 { font-size: 1.4em; font-weight: 700; margin: 1.4em 0 .6em; }
+.preview h3 { font-size: 1.15em; font-weight: 600; margin: 1.2em 0 .5em; }
+.preview p  { margin-bottom: .9em; }
+.preview ul,
+.preview ol  { padding-left: 1.6em; margin-bottom: .9em; }
+.preview li  { margin-bottom: .3em; }
+.preview a   { color: var(--blue-600); text-decoration: underline; }
+.preview code {
+  background: var(--surface-2);
+  padding: .15em .4em;
+  border-radius: 4px;
+  font-family: 'Fira Code', monospace;
+  font-size: .87em;
+  color: #e11d48;
+}
+[data-theme="dark"] .preview code { color: #fb7185; }
+.preview pre {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1em 1.2em;
+  overflow-x: auto;
+  margin-bottom: 1em;
+}
+.preview pre code { background: none; color: inherit; padding: 0; }
+.preview blockquote {
+  border-left: 4px solid var(--blue-500);
+  margin: 1em 0;
+  padding: .6em 1em;
+  background: var(--blue-100);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--text-muted);
+  font-style: italic;
+}
+[data-theme="dark"] .preview blockquote { background: rgba(59,130,246,.1); }
+.preview hr { border: none; border-top: 1px solid var(--border); margin: 1.5em 0; }
+.preview img { max-width: 100%; border-radius: var(--radius); }
+.preview table { border-collapse: collapse; width: 100%; margin-bottom: 1em; }
+.preview th, .preview td { border: 1px solid var(--border); padding: .5em .8em; }
+.preview th { background: var(--surface-2); font-weight: 600; }
