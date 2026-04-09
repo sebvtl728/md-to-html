@@ -404,4 +404,45 @@ body {
 .preview img { max-width: 100%; border-radius: var(--radius); }
 .preview table { border-collapse: collapse; width: 100%; margin-bottom: 1em; }
 .preview th, .preview td { border: 1px solid var(--border); padding: .5em .8em; }
+
+/* ── Focus visible ───────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 2px;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 2px;
+}
+
+/* ── Disabled state ──────────────────────────── */
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* ── Toast ───────────────────────────────────── */
+#toast {
+  transition: opacity .3s;
+}
+
+/* ── CodeMirror dark theme override ──────────── */
+[data-theme="dark"] .CodeMirror {
+  background: var(--surface);
+  color: var(--text);
+}
+[data-theme="dark"] .CodeMirror-gutters {
+  background: var(--surface-2);
+  border-right-color: var(--border);
+}
+[data-theme="dark"] .CodeMirror-linenumber {
+  color: var(--text-muted);
+}
+
+/* ── Scrollbars ──────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--surface-2); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 .preview th { background: var(--surface-2); font-weight: 600; }
