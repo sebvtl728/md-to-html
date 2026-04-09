@@ -2,6 +2,9 @@
 let importedFileName = null;
 let debounceTimer    = null;
 
+// ── Logo option ───────────────────────────────
+const LOGO_URL = 'https://octopusdesign.fr/assets/centre-formation-logo-BnRu_lup.avif';
+
 // ── Init CodeMirror ──────────────────────────
 // Note: convertNow() et exportHTML() sont référencées ici via closures.
 // Elles sont définies plus bas dans ce fichier. En JS, les closures dans
@@ -63,6 +66,14 @@ function convertNow() {
     const html   = marked.parse(raw);
     const clean  = DOMPurify.sanitize(html);
     preview.innerHTML = clean;
+    // Prepend logo si option activée
+    const chkLogo = document.getElementById('chkLogo');
+    if (chkLogo && chkLogo.checked) {
+      const logoEl = document.createElement('div');
+      logoEl.className = 'preview-logo';
+      logoEl.innerHTML = `<img src="${LOGO_URL}" alt="Logo">`;
+      preview.prepend(logoEl);
+    }
     // Post-render: highlight.js sur les blocs de code
     preview.querySelectorAll('pre code').forEach(block => {
       hljs.highlightElement(block);
@@ -210,6 +221,11 @@ function exportHTML() {
     ? importedFileName.replace(/\.md$/i, '.html')
     : 'document.html';
 
+  const chkLogo = document.getElementById('chkLogo');
+  const logoHtml = (chkLogo && chkLogo.checked)
+    ? `<div style="margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #e2e8f0"><img src="${LOGO_URL}" alt="Logo" style="max-height:70px;display:block"></div>\n`
+    : '';
+
   const full = `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -219,7 +235,7 @@ function exportHTML() {
   <style>${css}</style>
 </head>
 <body>
-${html}
+${logoHtml}${html}
 </body>
 </html>`;
 
@@ -233,6 +249,9 @@ ${html}
 }
 
 document.getElementById('btnExport').addEventListener('click', exportHTML);
+
+// ── Logo toggle ───────────────────────────────
+document.getElementById('chkLogo').addEventListener('change', () => convertNow());
 
 // ── Import .md ────────────────────────────────
 const btnImport = document.getElementById('btnImport');

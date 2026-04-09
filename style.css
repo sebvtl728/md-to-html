@@ -251,6 +251,38 @@ body {
   cursor: pointer;
 }
 
+/* ── Logo option (toolbar checkbox) ─────────── */
+.logo-option {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.logo-option input[type="checkbox"] {
+  accent-color: var(--blue-600);
+  cursor: pointer;
+  width: 13px;
+  height: 13px;
+}
+
+/* ── Logo aperçu (preview pane) ──────────────── */
+.preview-logo {
+  max-width: 680px;
+  margin: 0 auto 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.preview-logo img {
+  max-height: 70px;
+  display: block;
+}
+
 /* ── Logo ────────────────────────────────────── */
 .logo {
   display: flex;
